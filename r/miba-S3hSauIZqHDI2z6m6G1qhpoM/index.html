@@ -152,14 +152,6 @@
               <option value="EXIGIBILIDADE SUSPENSA">Exigibilidade Suspensa</option>
             </select>
           </div>
-          <div class="lg:col-span-2">
-            <label for="selFiltroParcelavel" class="block text-[10px] font-bold uppercase text-slate-500 mb-1">Parcelável</label>
-            <select id="selFiltroParcelavel" onchange="renderDashboard()" class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-brand-500">
-              <option value="TODOS">Todos</option>
-              <option value="SIM">Sim</option>
-              <option value="NAO">Não</option>
-            </select>
-          </div>
           <div class="lg:col-span-3">
             <label for="selOrdenacaoDebitos" class="block text-[10px] font-bold uppercase text-slate-500 mb-1"><i class="fa-solid fa-arrow-down-wide-short text-brand-600 mr-1"></i>Classificar / Ordenar por</label>
             <select id="selOrdenacaoDebitos" onchange="renderDashboard()" class="w-full text-xs font-semibold bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:border-brand-500">
@@ -198,7 +190,6 @@
               <th class="py-3 px-3 text-right">Correção (Multa/Juros)</th>
               <th onclick="alternarOrdenacaoColuna('TOTAL')" class="th-sort py-3 px-3 text-right font-black text-slate-900" title="Clique para ordenar por Total">Total Atualizado <span id="icoSortTOTAL" class="text-slate-400">↕</span></th>
               <th onclick="alternarOrdenacaoColuna('SIT')" class="th-sort py-3 px-3 text-center" title="Clique para ordenar por Situação">Situação <span id="icoSortSIT" class="text-slate-400">↕</span></th>
-              <th class="py-3 px-3 text-center">Parcelável</th>
               <th class="py-3 px-3">Observações / Lembretes</th>
             </tr>
           </thead>
@@ -360,7 +351,6 @@
     function renderDashboard() {
       const fEsfera = document.getElementById('selFiltroEsfera').value;
       const fImposto = document.getElementById('selFiltroImposto').value;
-      const fParc = document.getElementById('selFiltroParcelavel').value;
       const fSit = document.getElementById('selFiltroSituacao').value;
       const fOrdem = document.getElementById('selOrdenacaoDebitos').value;
       const fBusca = (document.getElementById('inpBuscaDebitos').value || '').trim().toLowerCase();
@@ -395,9 +385,6 @@
           if (esf !== fEsfera) return false;
         }
         if (fImposto !== 'TODOS' && imp !== fImposto) return false;
-        const naoParc = (imp.includes('MAED') || imp === 'FGTS');
-        if (fParc === 'SIM' && naoParc) return false;
-        if (fParc === 'NAO' && !naoParc) return false;
         if (fSit === 'SOMENTE_ABERTOS' && isBaixado(d.situacao)) return false;
         else if (fSit !== 'SOMENTE_ABERTOS' && fSit !== 'TODAS' && sit !== fSit) return false;
         if (fBusca) {
@@ -421,7 +408,7 @@
       const tbDeb = document.getElementById('tbDebitosCorpo'); tbDeb.innerHTML = '';
       let sumPrincEx = 0, sumCorrEx = 0, sumTotEx = 0;
       if (debitosFiltrados.length === 0) {
-        tbDeb.innerHTML = '<tr><td colspan="11" class="py-6 text-center font-sans text-slate-400">Nenhum débito encontrado com os filtros selecionados.</td></tr>';
+        tbDeb.innerHTML = '<tr><td colspan="10" class="py-6 text-center font-sans text-slate-400">Nenhum débito encontrado com os filtros selecionados.</td></tr>';
       } else {
         debitosFiltrados.forEach(d => {
           sumPrincEx += d.principal; sumCorrEx += d.correcao; sumTotEx += d.total;
@@ -437,7 +424,6 @@
             `<td class="py-2.5 px-3 text-right text-rose-700">${fmt.format(d.correcao)}</td>` +
             `<td class="py-2.5 px-3 text-right font-black text-slate-950">${fmt.format(d.total)}</td>` +
             `<td class="py-2.5 px-3 text-center font-sans">${badgeSituacao(d.situacao)}</td>` +
-            `<td class="py-2.5 px-3 text-center font-sans font-bold ${(d.imposto.includes('MAED')||d.imposto==='FGTS') ? 'text-rose-700' : 'text-emerald-700'}">${d.imposto.includes('MAED') ? 'Não' : 'Sim'}</td>` +
             `<td class="py-2.5 px-3 font-sans text-slate-600">${obsTxt || '-'}</td>` +
           `</tr>`;
         });
@@ -447,7 +433,7 @@
         `<td class="py-3 px-3 text-right">${fmt.format(sumPrincEx)}</td>` +
         `<td class="py-3 px-3 text-right text-rose-800">${fmt.format(sumCorrEx)}</td>` +
         `<td class="py-3 px-3 text-right text-sm font-black text-rose-950">${fmt.format(sumTotEx)}</td>` +
-        `<td colspan="3"></td>` +
+        `<td colspan="2"></td>` +
       `</tr>`;
       const tagsFiltro = [];
       if (fEsfera === 'SEM_ESFERA') tagsFiltro.push('Esfera: Sem Esfera');
