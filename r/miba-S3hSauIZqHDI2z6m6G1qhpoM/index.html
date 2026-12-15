@@ -190,6 +190,7 @@
               <th class="py-3 px-3 text-right">Correção (Multa/Juros)</th>
               <th onclick="alternarOrdenacaoColuna('TOTAL')" class="th-sort py-3 px-3 text-right font-black text-slate-900" title="Clique para ordenar por Total">Total Atualizado <span id="icoSortTOTAL" class="text-slate-400">↕</span></th>
               <th onclick="alternarOrdenacaoColuna('SIT')" class="th-sort py-3 px-3 text-center" title="Clique para ordenar por Situação">Situação <span id="icoSortSIT" class="text-slate-400">↕</span></th>
+              <th class="py-3 px-3 text-center">Não Parcelável</th>
               <th class="py-3 px-3">Observações / Lembretes</th>
             </tr>
           </thead>
@@ -408,7 +409,7 @@
       const tbDeb = document.getElementById('tbDebitosCorpo'); tbDeb.innerHTML = '';
       let sumPrincEx = 0, sumCorrEx = 0, sumTotEx = 0;
       if (debitosFiltrados.length === 0) {
-        tbDeb.innerHTML = '<tr><td colspan="10" class="py-6 text-center font-sans text-slate-400">Nenhum débito encontrado com os filtros selecionados.</td></tr>';
+        tbDeb.innerHTML = '<tr><td colspan="11" class="py-6 text-center font-sans text-slate-400">Nenhum débito encontrado com os filtros selecionados.</td></tr>';
       } else {
         debitosFiltrados.forEach(d => {
           sumPrincEx += d.principal; sumCorrEx += d.correcao; sumTotEx += d.total;
@@ -424,6 +425,7 @@
             `<td class="py-2.5 px-3 text-right text-rose-700">${fmt.format(d.correcao)}</td>` +
             `<td class="py-2.5 px-3 text-right font-black text-slate-950">${fmt.format(d.total)}</td>` +
             `<td class="py-2.5 px-3 text-center font-sans">${badgeSituacao(d.situacao)}</td>` +
+            `<td class="py-2.5 px-3 text-center font-sans font-bold ${d.imposto.includes('MAED') ? 'text-rose-700' : 'text-slate-400'}">${d.imposto.includes('MAED') ? 'Sim' : 'Não'}</td>` +
             `<td class="py-2.5 px-3 font-sans text-slate-600">${obsTxt || '-'}</td>` +
           `</tr>`;
         });
@@ -433,7 +435,7 @@
         `<td class="py-3 px-3 text-right">${fmt.format(sumPrincEx)}</td>` +
         `<td class="py-3 px-3 text-right text-rose-800">${fmt.format(sumCorrEx)}</td>` +
         `<td class="py-3 px-3 text-right text-sm font-black text-rose-950">${fmt.format(sumTotEx)}</td>` +
-        `<td colspan="2"></td>` +
+        `<td colspan="3"></td>` +
       `</tr>`;
       const tagsFiltro = [];
       if (fEsfera === 'SEM_ESFERA') tagsFiltro.push('Esfera: Sem Esfera');
