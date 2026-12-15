@@ -537,5 +537,13 @@
     }
     window.onload = function() { popularOpcoesImpostos(); renderDashboard(); };
   </script>
+<script>
+(function(){
+  var validade = new Date('2027-01-13T23:59:59-03:00');
+  if (new Date() > validade) {
+    document.documentElement.innerHTML = '<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="robots" content="noindex,nofollow"><title>Relatório expirado | Somar Gestão Contábil</title></head><body style="margin:0;font-family:Arial,Helvetica,sans-serif;background:#f8fafc;color:#1e293b;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:24px;box-sizing:border-box"><div style="background:#fff;border:1px solid #e2e8f0;border-radius:20px;box-shadow:0 10px 30px rgba(15,23,42,.08);max-width:460px;width:100%;padding:40px 32px;text-align:center"><img src="https://assets.zyrosite.com/AR0M395yW1I9O7rP/logo-somar-colorida-vertical-Aq2qJnKM7jsOJ2a9.png" alt="Somar" style="height:64px;width:auto;margin-bottom:24px"><h1 style="font-size:22px;margin:0 0 12px;color:#0f172a">Este relatório expirou</h1><p style="font-size:15px;line-height:1.6;color:#64748b;margin:0 0 8px">O link de acesso a este levantamento venceu em 13/01/2027.</p><p style="font-size:15px;line-height:1.6;color:#64748b;margin:0">Para receber uma versão atualizada, fale com a <strong style="color:#0f172a">SOMAR Gestão Contábil</strong>.</p></div></body>';
+  }
+})();
+</script>
 </body>
 </html>
