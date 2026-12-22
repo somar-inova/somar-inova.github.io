@@ -18,7 +18,7 @@
 <ul class="list-disc ml-5 space-y-1"><li>Advocacia no Anexo IV: faixa pelo RBT12 de R$ 190.254,63, alíquota nominal 9,00%, parcela a deduzir R$ 9.360,00. CPP fora do DAS, calculada sobre o pró-labore informado.</li>
 <li>Em 2027, CBS de teste e IBS de 0,10% por dentro do Simples: não somam ao DAS nesta simulação. A redução de 30% da advocacia vale para CBS/IBS no regime regular ou híbrido, não reduz o DAS por dentro.</li>
 <li>MEI em 2027 com limite de R$ 140.000,00 conforme premissa informada. Atividade de preparação de documentos separada da advocacia; mistura de atividades e desenquadramento precisam ser avaliados.</li>
-<li>Autônomo: INSS de 20% e IRPF pela tabela progressiva sobre a base após INSS, sem despesas dedutíveis informadas.</li>
+<li>Autônomo advogado contribuinte de CBS/IBS em 2027: alíquota de referência CBS 10,50% + IBS 0,10%, com redução de 30% da advocacia, cClassTrib 200052, efetiva de 7,42% sobre a receita, sem créditos informados. INSS de 20% e IRPF pela tabela progressiva sobre a base após INSS, sem despesas dedutíveis informadas.</li>
 <li>Lucro Presumido: presunção de 32% para IRPJ e CSLL, PIS/COFINS cumulativo de 3,65% e ISS informado. CBS/IBS de transição não somados ao total.</li>
 <li>Simulação comparativa, não substitui análise do enquadramento, CNAE, conselho de classe e despesas.</li></ul></section>
 </main><script>
@@ -29,12 +29,12 @@ function irpfAnual(base){const f=[[29300.4,0,0],[43912.8,.075,2197.53],[58192.68
 function card(titulo,total,linhas,destaque){return `<div class="bg-white rounded-2xl border ${destaque?'border-emerald-500 ring-2 ring-emerald-100':''} p-5"><h3 class="font-extrabold">${titulo}</h3><div class="text-3xl font-extrabold my-3">${fmt(total)}</div><div class="text-sm space-y-2">${linhas.map(l=>`<div class="flex justify-between gap-2"><span>${l[0]}</span><b>${fmt(l[1])}</b></div>`).join('')}</div></div>`}
 function calc(){const fat=meses.reduce((s,m)=>s+m[1],0);document.getElementById('total').textContent=fmt(fat);
 const mei=+document.getElementById('mei').value,aut=fat-mei,dasMei=+document.getElementById('dasmei').value*12;
-const inssAut=aut*.20,ir=irpfAnual(aut-inssAut),totalA=dasMei+inssAut+ir;
+const inssAut=aut*.20,ir=irpfAnual(aut-inssAut),cbsIbs=aut*(0.105+0.001)*0.70,totalA=dasMei+inssAut+ir+cbsIbs;
 const das=fat*.09-9360,cpp=+document.getElementById('prolabore').value*12*.20,totalB=das+cpp;
 const iss=fat*(+document.getElementById('iss').value/100),irpj=fat*.32*.15,csll=fat*.32*.09,pc=fat*.0365,totalC=irpj+csll+pc+iss;
 const min=Math.min(totalA,totalB,totalC);
 document.getElementById('cards').innerHTML=
-card('A • MEI + autônomo',totalA,[['Receita MEI',mei],['DAS-MEI no ano',dasMei],['Receita autônomo',aut],['INSS autônomo 20%',inssAut],['IRPF estimado',ir]],totalA===min)+
+card('A • MEI + autônomo',totalA,[['Receita MEI',mei],['DAS-MEI no ano',dasMei],['Receita autônomo',aut],['INSS autônomo 20%',inssAut],['IRPF estimado',ir],['CBS/IBS autônomo 7,42%',cbsIbs]],totalA===min)+
 card('B • Advocacia Anexo IV 2027',totalB,[['Faturamento total',fat],['DAS efetivo '+(das/fat*100).toFixed(2).replace('.',',')+'%',das],['CPP sobre pró-labore',cpp],['CBS/IBS por dentro',0]],totalB===min)+
 card('C • Lucro Presumido',totalC,[['IRPJ 32% × 15%',irpj],['CSLL 32% × 9%',csll],['PIS/COFINS 3,65%',pc],['ISS',iss]],totalC===min);}
 calc();
