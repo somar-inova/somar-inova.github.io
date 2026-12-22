@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif']},colors:{brand:{50:'#fbf8f4',100:'#f5eee3',500:'#c59463',700:'#94633e',800:'#795035'}}}}}</script>
-<style>body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(180deg,#fbf8f4,#f1f5f9)}input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:12px}.tab{padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}.tab.on{background:#795035;color:#fff}.panel{display:none}.panel.on{display:block}table{width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}td:last-child,th:last-child{text-align:right}</style></head>
+<style>body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(180deg,#eef4fb,#f8fafc)}input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:12px}.tab{padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}.tab.on{background:#123a6d;color:#fff}input[type=range]{accent-color:#c59463;padding:0;border:0}.panel{display:none}.panel.on{display:block}table{width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}td:last-child,th:last-child{text-align:right}</style></head>
 <body class="text-slate-800 min-h-screen pb-16">
 <header class="bg-white/90 backdrop-blur border-b sticky top-0 z-30"><div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
 <div class="flex items-center gap-4"><img src="https://assets.zyrosite.com/AR0M395yW1I9O7rP/logo-somar-colorida-vertical-Aq2qJnKM7jsOJ2a9.png" class="h-11"><div><h1 class="text-xl font-extrabold">Simulação Tributária Advocacia • 2027</h1><p class="text-xs text-slate-500">MEI + autônomo × Simples Nacional Anexo IV × Lucro Presumido</p></div></div>
@@ -12,11 +12,14 @@
 <section class="bg-white rounded-3xl border shadow-sm p-6"><h2 class="font-extrabold mb-4"><i class="fa-solid fa-chart-column text-brand-700"></i> Entradas mensais 2026</h2>
 <div id="meses" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-sm"></div>
 <div class="mt-4 flex justify-between bg-brand-50 rounded-2xl p-4"><span class="font-bold">Total acumulado 12 meses</span><b id="total" class="text-xl"></b></div></section>
-<section class="bg-white rounded-3xl border shadow-sm p-6 grid md:grid-cols-4 gap-4 text-sm">
-<label class="font-semibold">Receita no MEI<input id="mei" type="number" value="140000" oninput="calc()"></label>
-<label class="font-semibold">DAS-MEI mensal 2027<input id="dasmei" type="number" value="86.05" step="0.01" oninput="calc()"></label>
-<label class="font-semibold">Pró-labore mensal<input id="prolabore" type="number" value="1621" oninput="calc()"></label>
-<label class="font-semibold">ISS %<input id="iss" type="number" value="5" step="0.1" oninput="calc()"></label></section>
+<section class="rounded-3xl shadow-sm p-6 text-white" style="background:linear-gradient(135deg,#0b2a52,#123a6d 55%,#94633e)">
+<h2 class="font-extrabold mb-1">Ajuste a simulação</h2><p class="text-xs text-blue-100 mb-5">Arraste as barras e veja o imposto mudar na hora</p>
+<div class="grid md:grid-cols-2 gap-6 text-sm">
+<div><div class="flex justify-between font-bold"><span>Receita no MEI</span><span id="meiLbl"></span></div><input id="mei" type="range" min="0" max="190254" step="1000" value="140000" oninput="calc()"><div class="flex justify-between text-xs text-blue-100"><span>R$ 0</span><span>limite MEI 2027 R$ 140.000</span><span>total</span></div></div>
+<div><div class="flex justify-between font-bold"><span>Receita autônomo advogado</span><span id="autLbl"></span></div><div class="h-2 bg-white/25 rounded-full mt-3"><div id="autBar" class="h-2 rounded-full" style="background:#e7c48f"></div></div><p class="text-xs text-blue-100 mt-2">É o restante do faturamento total</p></div>
+<div><div class="flex justify-between font-bold"><span>Pró-labore mensal Anexo IV</span><span id="proLbl"></span></div><input id="prolabore" type="range" min="1621" max="10000" step="100" value="1621" oninput="calc()"></div>
+<div><div class="flex justify-between font-bold"><span>ISS autônomo e Lucro Presumido</span><span id="issLbl"></span></div><input id="iss" type="range" min="2" max="5" step="0.5" value="5" oninput="calc()"></div>
+</div><input id="dasmei" type="hidden" value="86.05"></section>
 <section id="cards" class="grid md:grid-cols-3 gap-4"></section>
 <nav class="flex flex-wrap gap-2" id="tabs"></nav>
 <section id="panels"></section>
@@ -33,13 +36,15 @@ mesesEl=document.getElementById('meses');mesesEl.innerHTML=meses.map(m=>`<div cl
 function irpf(base){const f=[[29300.4,0,0],[43912.8,.075,2197.53],[58192.68,.15,5491.89],[72473.52,.225,9859.08],[1e12,.275,13486.76]];for(const[l,a,d]of f)if(base<=l)return Math.max(0,base*a-d)}
 function tabela(linhas,total){return `<table><tr><th>Item</th><th>Como foi calculado</th><th>Valor</th></tr>${linhas.map(l=>`<tr><td>${l[0]}</td><td class="text-slate-500">${l[1]}</td><td><b>${fmt(l[2])}</b></td></tr>`).join('')}<tr class="bg-brand-50 font-extrabold"><td colspan="2">TOTAL NO ANO</td><td>${fmt(total)}</td></tr></table>`}
 function calc(){const fat=meses.reduce((s,m)=>s+m[1],0);total.textContent=fmt(fat);
-const meiV=+mei.value,aut=fat-meiV,dasMei=+dasmei.value*12,inss=aut*.2,ir=irpf(aut-inss),issAut=aut*(+iss.value/100),cbs=aut*.106*.7,totalA=dasMei+inss+ir+issAut+cbs;
+const meiV=+mei.value,aut=fat-meiV;meiLbl.textContent=fmt(meiV);autLbl.textContent=fmt(aut);autBar.style.width=(aut/fat*100)+'%';proLbl.textContent=fmt(+prolabore.value);issLbl.textContent=(+iss.value).toFixed(1).replace('.',',')+'%';const dasMei=+dasmei.value*12,inss=aut*.2,ir=irpf(aut-inss),issAut=aut*(+iss.value/100),cbs=aut*.106*.7,totalA=dasMei+inss+ir+issAut+cbs;
 const das=fat*.09-9360,cpp=+prolabore.value*12*.2,totalB=das+cpp;
 const irpj=fat*.32*.15,csll=fat*.32*.09,pc=fat*.0365,issLP=fat*(+iss.value/100),cbsLP=fat*.106*.7,totalC=irpj+csll+pc+issLP+cbsLP;
 const cen=[['A • MEI + autônomo',totalA,'fa-user'],['B • Advocacia Anexo IV',totalB,'fa-scale-balanced'],['C • Lucro Presumido',totalC,'fa-building']];
 const min=Math.min(totalA,totalB,totalC);
 cards.innerHTML=cen.map(c=>`<div class="bg-white rounded-3xl border ${c[1]===min?'border-emerald-500 ring-4 ring-emerald-100':''} shadow-sm p-6"><div class="text-sm font-bold text-slate-500"><i class="fa-solid ${c[2]}"></i> ${c[0]}</div><div class="text-4xl font-extrabold my-3">${fmt(c[1])}</div><div class="text-sm text-slate-500">${(c[1]/fat*100).toFixed(2).replace('.',',')}% do faturamento ${c[1]===min?'• <b class="text-emerald-700">menor carga</b>':''}</div></div>`).join('');
+const linhasMes=meses.map(m=>{const p=m[1]/fat,meiM=meiV*p,autM=aut*p;return [m[0],'MEI '+fmt(meiM)+' • Autônomo '+fmt(autM),autM]}).concat([['TOTAL','MEI '+fmt(meiV)+' • Autônomo '+fmt(aut),aut]]);
 const abas=[
+['Mês a mês • MEI × autônomo',tabela(linhasMes,aut)],
 ['Detalhe A • MEI + autônomo',tabela([['DAS-MEI','12 × '+fmt(+dasmei.value)+' sobre receita de '+fmt(meiV),dasMei],['INSS autônomo','20% × '+fmt(aut),inss],['IRPF','tabela progressiva sobre '+fmt(aut-inss),ir],['ISS autônomo',iss.value+'% × '+fmt(aut),issAut],['CBS/IBS autônomo','(CBS 10,50% + IBS 0,10%) × 70% = 7,42% × '+fmt(aut),cbs]],totalA)],
 ['Detalhe B • Anexo IV',tabela([['DAS','RBT12 '+fmt(fat)+' × 9,00% − R$ 9.360,00',das],['Alíquota efetiva do DAS',(das/fat*100).toFixed(2).replace('.',',')+'% do faturamento',das],['CPP fora do DAS','20% × pró-labore anual de '+fmt(+prolabore.value*12),cpp],['CBS/IBS 2027','por dentro do Simples, sem soma ao DAS',0]],totalB)],
 ['Detalhe C • Lucro Presumido',tabela([['IRPJ','32% × 15% × '+fmt(fat),irpj],['CSLL','32% × 9% × '+fmt(fat),csll],['PIS/COFINS','3,65% × '+fmt(fat),pc],['ISS',iss.value+'% × '+fmt(fat),issLP],['CBS/IBS','7,42% × '+fmt(fat)+', redução advocacia 30%',cbsLP]],totalC)],
