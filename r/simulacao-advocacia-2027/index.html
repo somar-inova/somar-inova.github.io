@@ -21,7 +21,7 @@
 <div><div class="flex justify-between font-bold"><span>ISS autônomo e Lucro Presumido</span><span id="issLbl"></span></div><input id="iss" type="range" min="2" max="5" step="0.5" value="5" oninput="calc()"></div>
 </div><input id="dasmei" type="hidden" value="86.05"></section>
 <section id="cards" class="grid md:grid-cols-3 gap-4"></section>
-<nav class="flex flex-wrap gap-2" id="tabs"></nav>
+<section class="bg-white rounded-3xl border shadow-sm p-6"><h2 class="font-extrabold mb-4">Comparativo visual</h2><div id="grafico" class="space-y-4"></div></section><nav class="flex flex-wrap gap-2" id="tabs"></nav>
 <section id="panels"></section>
 <section class="bg-amber-50 border border-amber-200 rounded-3xl p-6 text-sm"><h2 class="font-extrabold mb-2">Premissas</h2><ul class="list-disc ml-5 space-y-1">
 <li>Advocacia Anexo IV, RBT12 de R$ 190.254,63, alíquota nominal 9,00%, dedução R$ 9.360,00, CPP fora do DAS sobre o pró-labore.</li>
@@ -43,6 +43,7 @@ const cen=[['A • MEI + autônomo',totalA,'fa-user'],['B • Advocacia Anexo IV
 const min=Math.min(totalA,totalB,totalC);
 cards.innerHTML=cen.map(c=>`<div class="bg-white rounded-3xl border ${c[1]===min?'border-emerald-500 ring-4 ring-emerald-100':''} shadow-sm p-6"><div class="text-sm font-bold text-slate-500"><i class="fa-solid ${c[2]}"></i> ${c[0]}</div><div class="text-4xl font-extrabold my-3">${fmt(c[1])}</div><div class="text-sm text-slate-500">${(c[1]/fat*100).toFixed(2).replace('.',',')}% do faturamento ${c[1]===min?'• <b class="text-emerald-700">menor carga</b>':''}</div></div>`).join('');
 const linhasMes=meses.map(m=>{const p=m[1]/fat,meiM=meiV*p,autM=aut*p;return [m[0],'MEI '+fmt(meiM)+' • Autônomo '+fmt(autM),autM]}).concat([['TOTAL','MEI '+fmt(meiV)+' • Autônomo '+fmt(aut),aut]]);
+grafico.innerHTML=cen.map(c=>`<div><div class="flex justify-between text-sm font-bold"><span>${c[0]}</span><span>${fmt(c[1])}</span></div><div class="h-5 bg-slate-100 rounded-full mt-1"><div class="h-5 rounded-full" style="width:${c[1]/Math.max(totalA,totalB,totalC)*100}%;background:${c[1]===min?'#059669':'#c59463'}"></div></div></div>`).join('');
 const abas=[
 ['Mês a mês • MEI × autônomo',tabela(linhasMes,aut)],
 ['Detalhe A • MEI + autônomo',tabela([['DAS-MEI','12 × '+fmt(+dasmei.value)+' sobre receita de '+fmt(meiV),dasMei],['INSS autônomo','20% × '+fmt(aut),inss],['IRPF','tabela progressiva sobre '+fmt(aut-inss),ir],['ISS autônomo',iss.value+'% × '+fmt(aut),issAut],['CBS/IBS autônomo','(CBS 10,50% + IBS 0,10%) × 70% = 7,42% × '+fmt(aut),cbs]],totalA)],
