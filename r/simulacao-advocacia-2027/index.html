@@ -3,7 +3,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 <script>tailwind.config={theme:{extend:{fontFamily:{sans:['"Plus Jakarta Sans"','sans-serif']},colors:{brand:{50:'#fbf8f4',100:'#f5eee3',500:'#c59463',700:'#94633e',800:'#795035'}}}}}</script>
-<style>body{font-family:'Plus Jakarta Sans',sans-serif;background:linear-gradient(180deg,#eef4fb,#f8fafc)}input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:12px}.tab{padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}.tab.on{background:#123a6d;color:#fff}input[type=range]{accent-color:#c59463;padding:0;border:0}.panel{display:none}.panel.on{display:block}table{width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}td:last-child,th:last-child{text-align:right}</style></head>
+<style>body{font-family:'Plus Jakarta Sans',sans-serif;background:#f8fafc}input{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:12px}.tab{padding:10px 18px;border-radius:999px;font-weight:700;cursor:pointer}.tab.on{background:#795035;color:#fff}input[type=range]{accent-color:#c59463;padding:0;border:0}.panel{display:none}.panel.on{display:block}table{width:100%;font-size:14px}td,th{padding:10px;border-bottom:1px solid #e2e8f0;text-align:left}td:last-child,th:last-child{text-align:right}</style></head>
 <body class="text-slate-800 min-h-screen pb-16">
 <header class="bg-white/90 backdrop-blur border-b sticky top-0 z-30"><div class="max-w-7xl mx-auto px-4 py-3 flex justify-between items-center">
 <div class="flex items-center gap-4"><img src="https://assets.zyrosite.com/AR0M395yW1I9O7rP/logo-somar-colorida-vertical-Aq2qJnKM7jsOJ2a9.png" class="h-11"><div><h1 class="text-xl font-extrabold">Simulação Tributária Advocacia • 2027</h1><p class="text-xs text-slate-500">MEI + autônomo × Simples Nacional Anexo IV × Lucro Presumido</p></div></div>
@@ -12,11 +12,11 @@
 <section class="bg-white rounded-3xl border shadow-sm p-6"><h2 class="font-extrabold mb-4"><i class="fa-solid fa-chart-column text-brand-700"></i> Entradas mensais 2026</h2>
 <div id="meses" class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-3 text-sm"></div>
 <div class="mt-4 flex justify-between bg-brand-50 rounded-2xl p-4"><span class="font-bold">Total acumulado 12 meses</span><b id="total" class="text-xl"></b></div></section>
-<section class="rounded-3xl shadow-sm p-6 text-white" style="background:linear-gradient(135deg,#0b2a52,#123a6d 55%,#94633e)">
-<h2 class="font-extrabold mb-1">Ajuste a simulação</h2><p class="text-xs text-blue-100 mb-5">Arraste as barras e veja o imposto mudar na hora</p>
+<section class="bg-white rounded-3xl border shadow-sm p-6">
+<h2 class="font-extrabold mb-1">Ajuste a simulação</h2><p class="text-xs text-slate-500 mb-5">Arraste as barras e veja o imposto mudar na hora</p>
 <div class="grid md:grid-cols-2 gap-6 text-sm">
-<div><div class="flex justify-between font-bold"><span>Receita no MEI</span><span id="meiLbl"></span></div><input id="mei" type="range" min="0" max="190254" step="1000" value="140000" oninput="calc()"><div class="flex justify-between text-xs text-blue-100"><span>R$ 0</span><span>limite MEI 2027 R$ 140.000</span><span>total</span></div></div>
-<div><div class="flex justify-between font-bold"><span>Receita autônomo advogado</span><span id="autLbl"></span></div><div class="h-2 bg-white/25 rounded-full mt-3"><div id="autBar" class="h-2 rounded-full" style="background:#e7c48f"></div></div><p class="text-xs text-blue-100 mt-2">É o restante do faturamento total</p></div>
+<div><div class="flex justify-between font-bold"><span>Receita no MEI</span><span id="meiLbl"></span></div><input id="mei" type="range" min="0" max="190254" step="1000" value="140000" oninput="calc()"><div class="flex justify-between text-xs text-slate-500"><span>R$ 0</span><span>limite MEI 2027 R$ 140.000</span><span>total</span></div></div>
+<div><div class="flex justify-between font-bold"><span>Receita autônomo advogado</span><span id="autLbl"></span></div><div class="h-2 bg-slate-200 rounded-full mt-3"><div id="autBar" class="h-2 rounded-full" style="background:#c59463"></div></div><p class="text-xs text-slate-500 mt-2">É o restante do faturamento total</p></div>
 <div><div class="flex justify-between font-bold"><span>Pró-labore mensal Anexo IV</span><span id="proLbl"></span></div><input id="prolabore" type="range" min="1621" max="10000" step="100" value="1621" oninput="calc()"></div>
 <div><div class="flex justify-between font-bold"><span>ISS autônomo e Lucro Presumido</span><span id="issLbl"></span></div><input id="iss" type="range" min="2" max="5" step="0.5" value="5" oninput="calc()"></div>
 </div><input id="dasmei" type="hidden" value="86.05"></section>
