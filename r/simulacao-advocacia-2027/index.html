@@ -24,7 +24,7 @@
 <section class="bg-white rounded-3xl border shadow-sm p-6"><h2 class="font-extrabold mb-4">Comparativo visual</h2><div id="grafico" class="space-y-4"></div></section><nav class="flex flex-wrap gap-2" id="tabs"></nav>
 <section id="panels"></section>
 <section class="bg-amber-50 border border-amber-200 rounded-3xl p-6 text-sm"><h2 class="font-extrabold mb-2">Premissas</h2><ul class="list-disc ml-5 space-y-1">
-<li>Advocacia Anexo IV, RBT12 de R$ 190.254,63, alíquota nominal 9,00%, dedução R$ 9.360,00, CPP fora do DAS sobre o pró-labore.</li>
+<li>Advocacia Anexo IV, RBT12 de R$ 190.254,63, alíquota nominal 9,00%, dedução R$ 8.100,00, CPP fora do DAS sobre o pró-labore.</li>
 <li>CBS/IBS 2027 por dentro do Simples, sem somar ao DAS. Redução de 30% da advocacia, cClassTrib 200052, vale no regime regular do autônomo e do Lucro Presumido.</li>
 <li>Autônomo: INSS 20%, IRPF progressivo, ISS informado e CBS/IBS efetivo de 7,42%, sem créditos nem despesas dedutíveis informadas.</li>
 <li>MEI com limite de R$ 140.000,00 em 2027 na atividade de preparação de documentos, separada da advocacia.</li>
@@ -37,7 +37,7 @@ function irpf(base){const f=[[29300.4,0,0],[43912.8,.075,2197.53],[58192.68,.15,
 function tabela(linhas,total){return `<table><tr><th>Item</th><th>Como foi calculado</th><th>Valor</th></tr>${linhas.map(l=>`<tr><td>${l[0]}</td><td class="text-slate-500">${l[1]}</td><td><b>${fmt(l[2])}</b></td></tr>`).join('')}<tr class="bg-brand-50 font-extrabold"><td colspan="2">TOTAL NO ANO</td><td>${fmt(total)}</td></tr></table>`}
 function calc(){const fat=meses.reduce((s,m)=>s+m[1],0);total.textContent=fmt(fat);
 const meiV=+mei.value,aut=fat-meiV;meiLbl.textContent=fmt(meiV);autLbl.textContent=fmt(aut);autBar.style.width=(aut/fat*100)+'%';proLbl.textContent=fmt(+prolabore.value);issLbl.textContent=(+iss.value).toFixed(1).replace('.',',')+'%';const dasMei=+dasmei.value*12,inss=aut*.2,ir=irpf(aut-inss),issAut=aut*(+iss.value/100),cbs=aut*.106*.7,totalA=dasMei+inss+ir+issAut+cbs;
-const das=fat*.09-9360,cpp=+prolabore.value*12*.2,totalB=das+cpp;
+const das=fat*.09-8100,cpp=+prolabore.value*12*.2,totalB=das+cpp;
 const irpj=fat*.32*.15,csll=fat*.32*.09,pc=fat*.0365,issLP=fat*(+iss.value/100),cbsLP=fat*.106*.7,totalC=irpj+csll+pc+issLP+cbsLP;
 const cen=[['A • MEI + autônomo',totalA,'fa-user'],['B • Advocacia Anexo IV',totalB,'fa-scale-balanced'],['C • Lucro Presumido',totalC,'fa-building']];
 const min=Math.min(totalA,totalB,totalC);
@@ -47,7 +47,7 @@ grafico.innerHTML=cen.map(c=>`<div><div class="flex justify-between text-sm font
 const abas=[
 ['Mês a mês • MEI × autônomo',tabela(linhasMes,aut)],
 ['Detalhe A • MEI + autônomo',tabela([['DAS-MEI','12 × '+fmt(+dasmei.value)+' sobre receita de '+fmt(meiV),dasMei],['INSS autônomo','20% × '+fmt(aut),inss],['IRPF','tabela progressiva sobre '+fmt(aut-inss),ir],['ISS autônomo',iss.value+'% × '+fmt(aut),issAut],['CBS/IBS autônomo','(CBS 10,50% + IBS 0,10%) × 70% = 7,42% × '+fmt(aut),cbs]],totalA)],
-['Detalhe B • Anexo IV',tabela([['DAS','RBT12 '+fmt(fat)+' × 9,00% − R$ 9.360,00',das],['Alíquota efetiva do DAS',(das/fat*100).toFixed(2).replace('.',',')+'% do faturamento',das],['CPP fora do DAS','20% × pró-labore anual de '+fmt(+prolabore.value*12),cpp],['CBS/IBS 2027','por dentro do Simples, sem soma ao DAS',0]],totalB)],
+['Detalhe B • Anexo IV',tabela([['DAS','RBT12 '+fmt(fat)+' × 9,00% − R$ 8.100,00',das],['Alíquota efetiva do DAS',(das/fat*100).toFixed(2).replace('.',',')+'% do faturamento',das],['CPP fora do DAS','20% × pró-labore anual de '+fmt(+prolabore.value*12),cpp],['CBS/IBS 2027','por dentro do Simples, sem soma ao DAS',0]],totalB)],
 ['Detalhe C • Lucro Presumido',tabela([['IRPJ','32% × 15% × '+fmt(fat),irpj],['CSLL','32% × 9% × '+fmt(fat),csll],['PIS/COFINS','3,65% × '+fmt(fat),pc],['ISS',iss.value+'% × '+fmt(fat),issLP],['CBS/IBS','7,42% × '+fmt(fat)+', redução advocacia 30%',cbsLP]],totalC)],
 ['Comparativo',tabela([['A • MEI + autônomo',(totalA/fat*100).toFixed(2).replace('.',',')+'% do faturamento',totalA],['B • Advocacia Anexo IV',(totalB/fat*100).toFixed(2).replace('.',',')+'% do faturamento',totalB],['C • Lucro Presumido',(totalC/fat*100).toFixed(2).replace('.',',')+'% do faturamento',totalC],['Economia B contra A','diferença anual entre os cenários',totalA-totalB]],min)]];
 tabs.innerHTML=abas.map((a,i)=>`<button class="tab ${i===0?'on':''}" onclick="abrir(${i})">${a[0]}</button>`).join('');
