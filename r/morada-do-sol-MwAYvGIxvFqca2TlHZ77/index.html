@@ -113,6 +113,9 @@
         <button type="button" onclick="mudarAba('dre', this)" class="tab-btn px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-table-list text-sky-500"></i> DRE Completa (Jan–Dez)
         </button>
+        <button type="button" onclick="mudarAba('investimentos', this)" class="tab-btn px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-building text-violet-600"></i> Investimentos
+        </button>
       </div>
       <button type="button" id="btnVerTodas" onclick="alternarVerTodas(this)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-600 flex items-center gap-1.5 cursor-pointer">
         <i class="fa-solid fa-layer-group"></i> Exibir Todas
@@ -358,6 +361,46 @@
             <tbody id="tbDreCompleta" class="divide-y divide-slate-100"></tbody>
           </table>
         </div>
+      </section>
+    </div>
+
+    <div id="tab-investimentos" class="tab-panel hidden space-y-6">
+      <h2 class="print-section-title hidden text-base font-black text-slate-900 uppercase border-b-2 border-slate-800 pb-1">6. Investimentos, Imobilizado e Aquisições contra o CNPJ</h2>
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+        <div class="bg-white p-4 rounded-2xl border border-violet-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-violet-800">Imobilizado Líquido</span><strong class="text-base font-black text-slate-900 mt-1 block">R$ 1.283.279,15</strong><span class="text-[10px] font-sans text-slate-400">94,5% do ativo total</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-slate-500">Imobilizado Bruto</span><strong class="text-base font-black text-slate-900 mt-1 block">R$ 1.478.352,08</strong><span class="text-[10px] font-sans text-slate-400">Imóveis, móveis e comodato</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-rose-800">Depreciação Acumulada</span><strong class="text-base font-black text-rose-800 mt-1 block">R$ 195.072,93</strong><span class="text-[10px] font-sans text-slate-400">Edifícios e móveis</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-emerald-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-emerald-800">Aquisições contra o CNPJ</span><strong class="text-base font-black text-emerald-800 mt-1 block">R$ 396.653,13</strong><span class="text-[10px] font-sans text-slate-400">Total jul–nov/2026 na conta fornecedores</span></div>
+      </section>
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-building text-violet-600"></i> Imobilizado em 30/11/2026</h3><p class="text-xs text-slate-500">Onde está investido o patrimônio da pousada</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] font-mono">
+          <thead class="bg-slate-800 text-white font-sans font-bold uppercase text-[10px]"><tr><th class="py-3 px-2.5">Conta</th><th class="py-3 px-2.5">Bem / Grupo</th><th class="py-3 px-2.5 text-right">Valor</th><th class="py-3 px-2.5 text-right">% Imobilizado Bruto</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="py-2.5 px-2.5">113</td><td class="py-2.5 px-2.5 font-sans font-semibold">Terrenos</td><td class="py-2.5 px-2.5 text-right">R$ 230.000,00</td><td class="py-2.5 px-2.5 text-right">15,6%</td></tr>
+            <tr><td class="py-2.5 px-2.5">114</td><td class="py-2.5 px-2.5 font-sans font-semibold">Edifícios</td><td class="py-2.5 px-2.5 text-right">R$ 920.000,00</td><td class="py-2.5 px-2.5 text-right">62,2%</td></tr>
+            <tr><td class="py-2.5 px-2.5">117</td><td class="py-2.5 px-2.5 font-sans font-semibold">Móveis e Utensílios</td><td class="py-2.5 px-2.5 text-right">R$ 305.452,08</td><td class="py-2.5 px-2.5 text-right">20,7%</td></tr>
+            <tr><td class="py-2.5 px-2.5">536</td><td class="py-2.5 px-2.5 font-sans font-semibold">Bens Recebidos em Comodato</td><td class="py-2.5 px-2.5 text-right">R$ 22.900,00</td><td class="py-2.5 px-2.5 text-right">1,5%</td></tr>
+            <tr class="bg-slate-50 font-black"><td class="py-2.5 px-2.5"></td><td class="py-2.5 px-2.5 font-sans">Imobilizado Bruto</td><td class="py-2.5 px-2.5 text-right">R$ 1.478.352,08</td><td class="py-2.5 px-2.5 text-right">100,0%</td></tr>
+            <tr><td class="py-2.5 px-2.5">126</td><td class="py-2.5 px-2.5 font-sans font-semibold">(-) Depreciação de Edifícios</td><td class="py-2.5 px-2.5 text-right text-rose-700">R$ 187.066,68</td><td class="py-2.5 px-2.5 text-right"></td></tr>
+            <tr><td class="py-2.5 px-2.5">127</td><td class="py-2.5 px-2.5 font-sans font-semibold">(-) Depreciação de Móveis e Utensílios</td><td class="py-2.5 px-2.5 text-right text-rose-700">R$ 8.006,25</td><td class="py-2.5 px-2.5 text-right"></td></tr>
+            <tr class="bg-violet-50 font-black"><td class="py-2.5 px-2.5"></td><td class="py-2.5 px-2.5 font-sans">Imobilizado Líquido</td><td class="py-2.5 px-2.5 text-right">R$ 1.283.279,15</td><td class="py-2.5 px-2.5 text-right"></td></tr>
+          </tbody></table></div>
+      </section>
+      <section class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-cart-shopping text-emerald-600"></i> Total Geral de Aquisições contra o CNPJ — jul a nov/2026</h3><p class="text-xs text-slate-500">Tudo que entrou com nota contra o CNPJ 11.087.984/0001-06, pela conta 506 Fornecedores</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] font-mono">
+          <thead class="bg-slate-800 text-white font-sans font-bold uppercase text-[10px]"><tr><th class="py-3 px-2.5">Destino da Aquisição</th><th class="py-3 px-2.5 text-right">Valor</th><th class="py-3 px-2.5 text-right">% do Total</th></tr></thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Móveis e Utensílios — investimento no imobilizado</td><td class="py-2.5 px-2.5 text-right">R$ 305.452,08</td><td class="py-2.5 px-2.5 text-right">77,0%</td></tr>
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Mercadorias e insumos para prestação de serviços</td><td class="py-2.5 px-2.5 text-right">R$ 58.961,52</td><td class="py-2.5 px-2.5 text-right">14,9%</td></tr>
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Mercadorias para revenda — frigobar</td><td class="py-2.5 px-2.5 text-right">R$ 1.056,04</td><td class="py-2.5 px-2.5 text-right">0,3%</td></tr>
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Outras aquisições e despesas com nota</td><td class="py-2.5 px-2.5 text-right">R$ 31.183,49</td><td class="py-2.5 px-2.5 text-right">7,9%</td></tr>
+            <tr class="bg-emerald-50 font-black"><td class="py-2.5 px-2.5 font-sans">Total Geral de Aquisições contra o CNPJ</td><td class="py-2.5 px-2.5 text-right">R$ 396.653,13</td><td class="py-2.5 px-2.5 text-right">100,0%</td></tr>
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Pagamentos a fornecedores no período</td><td class="py-2.5 px-2.5 text-right">R$ 393.438,68</td><td class="py-2.5 px-2.5 text-right">99,2%</td></tr>
+            <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Saldo a pagar a fornecedores em 30/11/2026</td><td class="py-2.5 px-2.5 text-right">R$ 3.214,45</td><td class="py-2.5 px-2.5 text-right">0,8%</td></tr>
+          </tbody></table></div>
+        <div class="p-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100"><strong>Leitura da contabilidade:</strong> de cada R$ 100,00 comprados contra o CNPJ no período, R$ 77,00 viraram investimento em móveis e utensílios da pousada. É investimento pesado e explica parte do aporte do sócio de R$ 375.882,65. O bem em comodato de R$ 22.900,00 não é compra, por isso fica fora do total de aquisições e aparece só no imobilizado, com contrapartida em comodato a devolver.</div>
       </section>
     </div>
   </main>
