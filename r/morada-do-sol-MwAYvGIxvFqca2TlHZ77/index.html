@@ -116,6 +116,9 @@
         <button type="button" onclick="mudarAba('investimentos', this)" class="tab-btn px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer">
           <i class="fa-solid fa-building text-violet-600"></i> Investimentos
         </button>
+        <button type="button" onclick="mudarAba('socio', this)" class="tab-btn px-3.5 py-2.5 rounded-xl border text-xs font-bold flex items-center gap-2 cursor-pointer">
+          <i class="fa-solid fa-user-tie text-rose-600"></i> Conta Corrente Sócio
+        </button>
       </div>
       <button type="button" id="btnVerTodas" onclick="alternarVerTodas(this)" class="px-3 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[11px] font-bold text-slate-600 flex items-center gap-1.5 cursor-pointer">
         <i class="fa-solid fa-layer-group"></i> Exibir Todas
@@ -279,6 +282,22 @@
           </table>
         </div>
       </section>
+
+      <section class="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-landmark text-rose-600"></i> Todos os Impostos e Encargos — jul a nov/2026</h3><p class="text-xs text-slate-500">DAS, ICMS diferencial, INSS, FGTS, IRRF e multas, mês a mês, com saldo em aberto em 30/11/2026</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] font-mono">
+        <thead class="bg-rose-950 text-white font-sans font-bold uppercase text-[10px]"><tr><th class="py-3 px-2.5">Imposto / Encargo</th><th class="py-3 px-2 text-right">Jul</th><th class="py-3 px-2 text-right">Ago</th><th class="py-3 px-2 text-right">Set</th><th class="py-3 px-2 text-right">Out</th><th class="py-3 px-2 text-right">Nov</th><th class="py-3 px-2.5 text-right bg-rose-900">Total</th><th class="py-3 px-2.5 text-right bg-rose-900">Em Aberto 30/11</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">DAS — Simples Nacional</td><td class="py-2.5 px-2 text-right">R$ 4.740,89</td><td class="py-2.5 px-2 text-right">R$ 3.253,98</td><td class="py-2.5 px-2 text-right">R$ 4.125,14</td><td class="py-2.5 px-2 text-right">R$ 8.000,06</td><td class="py-2.5 px-2 text-right">R$ 4.290,04</td><td class="py-2.5 px-2.5 text-right font-black">R$ 24.410,11</td><td class="py-2.5 px-2.5 text-right text-rose-700 font-bold">R$ 12.290,10</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">ICMS Diferencial de Alíquota — código 0791</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 205,47</td><td class="py-2.5 px-2 text-right">R$ 480,91</td><td class="py-2.5 px-2.5 text-right font-black">R$ 686,38</td><td class="py-2.5 px-2.5 text-right text-rose-700 font-bold">R$ 686,38</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">INSS — DCTFWeb</td><td class="py-2.5 px-2 text-right">R$ 1.106,94</td><td class="py-2.5 px-2 text-right">R$ 1.754,25</td><td class="py-2.5 px-2 text-right">R$ 1.615,18</td><td class="py-2.5 px-2 text-right">R$ 1.593,07</td><td class="py-2.5 px-2 text-right">R$ 2.041,15</td><td class="py-2.5 px-2.5 text-right font-black">R$ 8.110,59</td><td class="py-2.5 px-2.5 text-right text-rose-700 font-bold">R$ 2.078,99</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">FGTS — FGTS Digital</td><td class="py-2.5 px-2 text-right">R$ 1.104,34</td><td class="py-2.5 px-2 text-right">R$ 1.664,67</td><td class="py-2.5 px-2 text-right">R$ 1.599,74</td><td class="py-2.5 px-2 text-right">R$ 2.400,00</td><td class="py-2.5 px-2 text-right">R$ 2.422,86</td><td class="py-2.5 px-2.5 text-right font-black">R$ 9.191,61</td><td class="py-2.5 px-2.5 text-right text-rose-700 font-bold">R$ 2.513,95</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">IRRF</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 39,64</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 22,78</td><td class="py-2.5 px-2.5 text-right font-black">R$ 62,42</td><td class="py-2.5 px-2.5 text-right text-rose-700 font-bold">R$ 22,78</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Multas de Mora</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2 text-right">R$ 207,21</td><td class="py-2.5 px-2 text-right">R$ 0,00</td><td class="py-2.5 px-2.5 text-right font-black">R$ 207,21</td><td class="py-2.5 px-2.5 text-right">R$ 0,00</td></tr>
+        <tr class="bg-rose-50 font-black"><td class="py-2.5 px-2.5 font-sans">Total de Impostos e Encargos</td><td class="py-2.5 px-2 text-right">R$ 6.952,17</td><td class="py-2.5 px-2 text-right">R$ 6.712,54</td><td class="py-2.5 px-2 text-right">R$ 7.340,06</td><td class="py-2.5 px-2 text-right">R$ 12.405,81</td><td class="py-2.5 px-2 text-right">R$ 9.257,74</td><td class="py-2.5 px-2.5 text-right">R$ 42.668,32</td><td class="py-2.5 px-2.5 text-right text-rose-700">R$ 17.592,20</td></tr>
+        </tbody></table></div>
+        <div class="p-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100">Em aberto em 30/11/2026: impostos R$ 12.976,48, INSS e IRRF R$ 2.101,77 e FGTS R$ 2.513,95. DAS de outubro e novembro ainda não pagos no levantamento.</div>
+      </section>
     </div>
     <div id="tab-despesas" class="tab-panel hidden space-y-6">
       <h2 class="print-section-title hidden text-base font-black text-slate-900 uppercase border-b-2 border-slate-800 pb-1">4. Ranking &amp; Análise de Maiores Custos (CMV) e Despesas</h2>
@@ -403,6 +422,38 @@
         <div class="p-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100"><strong>Leitura da contabilidade:</strong> de cada R$ 100,00 comprados contra o CNPJ no período, R$ 77,00 viraram investimento em móveis e utensílios da pousada. É investimento pesado e explica parte do aporte do sócio de R$ 375.882,65. O bem em comodato de R$ 22.900,00 não é compra, por isso fica fora do total de aquisições e aparece só no imobilizado, com contrapartida em comodato a devolver.</div>
       </section>
     </div>
+
+    <div id="tab-socio" class="tab-panel hidden space-y-6">
+      <h2 class="print-section-title hidden text-base font-black text-slate-900 uppercase border-b-2 border-slate-800 pb-1">7. Conta Corrente Sócio — Aportes Mês a Mês</h2>
+      <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 font-mono">
+        <div class="bg-white p-4 rounded-2xl border border-rose-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-rose-800">Total Aportado pelo Sócio</span><strong class="text-base font-black text-rose-700 mt-1 block">R$ 375.882,65</strong><span class="text-[10px] font-sans text-slate-400">ago a nov/2026</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-slate-500">Média Mensal de Aporte</span><strong class="text-base font-black text-slate-900 mt-1 block">R$ 93.970,66</strong><span class="text-[10px] font-sans text-slate-400">4 meses de aporte</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-amber-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-amber-800">Maior Aporte</span><strong class="text-base font-black text-amber-800 mt-1 block">R$ 165.018,01</strong><span class="text-[10px] font-sans text-slate-400">setembro/2026</span></div>
+        <div class="bg-white p-4 rounded-2xl border border-indigo-200 shadow-xs"><span class="text-[10px] font-sans font-bold uppercase text-indigo-800">Aporte x Receita do Período</span><strong class="text-base font-black text-indigo-900 mt-1 block">171,1%</strong><span class="text-[10px] font-sans text-slate-400">Receita jul–nov R$ 219.709,81</span></div>
+      </section>
+      <section class="bg-white rounded-2xl border border-rose-200 shadow-sm overflow-hidden">
+        <div class="p-4 border-b border-slate-100"><h3 class="font-bold text-slate-900 text-sm flex items-center gap-2"><i class="fa-solid fa-user-tie text-rose-600"></i> Quanto a Empresa Tirou por Fora para Pagar Conta — Mês a Mês</h3><p class="text-xs text-slate-500">Dinheiro do sócio entrando no caixa para pagar despesa da empresa, conta 540 Conta Corrente Sócio</p></div>
+        <div class="overflow-x-auto"><table class="w-full text-left border-collapse text-[11px] font-mono">
+        <thead class="bg-rose-950 text-white font-sans font-bold uppercase text-[10px]"><tr><th class="py-3 px-2.5">Mês do Aporte</th><th class="py-3 px-2.5 text-right">Valor Tirado por Fora</th><th class="py-3 px-2.5 text-right">Saldo Acumulado Devido ao Sócio</th><th class="py-3 px-2.5 text-right">Receita do Mês Anterior</th></tr></thead>
+        <tbody class="divide-y divide-slate-100">
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Agosto/2026</td><td class="py-2.5 px-2.5 text-right">R$ 98.654,36</td><td class="py-2.5 px-2.5 text-right font-bold">R$ 98.654,36</td><td class="py-2.5 px-2.5 text-right">R$ 42.951,24</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Setembro/2026</td><td class="py-2.5 px-2.5 text-right">R$ 165.018,01</td><td class="py-2.5 px-2.5 text-right font-bold">R$ 263.672,37</td><td class="py-2.5 px-2.5 text-right">R$ 29.524,46</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Outubro/2026</td><td class="py-2.5 px-2.5 text-right">R$ 63.754,01</td><td class="py-2.5 px-2.5 text-right font-bold">R$ 327.426,38</td><td class="py-2.5 px-2.5 text-right">R$ 37.117,57</td></tr>
+        <tr><td class="py-2.5 px-2.5 font-sans font-semibold">Novembro/2026</td><td class="py-2.5 px-2.5 text-right">R$ 48.456,27</td><td class="py-2.5 px-2.5 text-right font-bold">R$ 375.882,65</td><td class="py-2.5 px-2.5 text-right">R$ 71.603,06</td></tr>
+        <tr class="bg-rose-50 font-black"><td class="py-2.5 px-2.5 font-sans">Total Tirado por Fora</td><td class="py-2.5 px-2.5 text-right">R$ 375.882,65</td><td class="py-2.5 px-2.5 text-right">R$ 375.882,65</td><td class="py-2.5 px-2.5 text-right"></td></tr>
+        </tbody></table></div>
+        <div class="p-4 text-xs text-slate-600 leading-relaxed border-t border-slate-100"><strong>Orientação da contabilidade:</strong> a empresa não está se pagando. Em 4 meses foram <b>R$ 375.882,65</b> tirados por fora pelo sócio para pagar conta da empresa, mais do que toda a receita de jul–nov/2026. Isso precisa de contrato de empréstimo/aporte formalizado, com origem dos recursos, e de plano para a operação gerar caixa próprio, senão o saldo devido ao sócio só cresce.</div>
+      </section>
+    </div>
+
+    <section class="no-print bg-slate-900 text-white rounded-2xl p-5 shadow-sm text-center space-y-2">
+      <div class="text-[10px] font-bold uppercase tracking-widest text-brand-300">Relatório confidencial — SOMAR GESTÃO CONTÁBIL</div>
+      <div class="text-sm font-extrabold">Este relatório expira em <span id="contagemExpiracao" class="font-mono text-brand-300">90 dias</span></div>
+      <div class="text-xs text-slate-300">Link válido por 90 dias, até 23/03/2027. Depois dessa data, solicite uma nova via à contabilidade.</div>
+    </section>
+    <script>
+      (function(){var fim=new Date('2027-03-23T23:59:59-03:00');function tick(){var d=fim-new Date();var el=document.getElementById('contagemExpiracao');if(!el)return;if(d<=0){el.textContent='expirado';return;}var dias=Math.floor(d/86400000),h=Math.floor(d%86400000/3600000),m=Math.floor(d%3600000/60000),seg=Math.floor(d%60000/1000);el.textContent=dias+' dias, '+h+'h '+m+'min '+seg+'s';}tick();setInterval(tick,1000);})();
+    </script>
   </main>
   <div id="modalAjuda" onclick="if(event.target===this) fecharAjuda()" class="no-print fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-lg w-full max-h-[90vh] overflow-y-auto border border-slate-200 shadow-2xl">
