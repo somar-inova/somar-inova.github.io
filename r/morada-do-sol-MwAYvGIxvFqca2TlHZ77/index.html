@@ -721,6 +721,7 @@
       if (alvo) alvo.classList.remove('hidden');
       if (btn) btn.classList.add('active');
       const btnTodas = document.getElementById('btnVerTodas');
+      if (abaId==='nfe' && window.chartNfe) setTimeout(()=>window.chartNfe.resize(),50);
       if (btnTodas) { btnTodas.dataset.todas = '0'; btnTodas.innerHTML = '<i class="fa-solid fa-layer-group"></i> Exibir Todas'; }
     }
     function alternarVerTodas(btn) {
@@ -1374,5 +1375,5 @@ parecerHtml += `<p><i class="fa-solid fa-triangle-exclamation text-amber-600 mr-
       renderizarDashboard();
     };
   </script>
-<script>document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('chartNfeMes');if(el&&window.Chart){const fmtK=v=>v>0?'R$ '+(v/1000).toFixed(1).replace('.',',')+' mil':'';new Chart(el,{type:'bar',data:{labels:['Jul/2026','Ago/2026','Set/2026','Out/2026','Nov/2026'],datasets:[{label:'Consideradas',data:[188400.45,45878.56,115820.45,31978.65,38185.39],backgroundColor:'#059669',borderRadius:6,datalabels:{color:'#fff',font:{size:10,weight:'bold'},formatter:fmtK}},{label:'Cancelada/Estorno/Remessa',data:[0,0,12529.84,33298.12,25466.92],backgroundColor:'#e11d48',borderRadius:6,datalabels:{color:'#fff',font:{size:10,weight:'bold'},formatter:fmtK}}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,font:{size:10}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{callback:v=>'R$ '+(v/1000)+' mil'}}}})}});</script></body>
+<script>document.addEventListener('DOMContentLoaded',()=>{const el=document.getElementById('chartNfeMes');if(el&&window.Chart){const fmtK=v=>v>0?'R$ '+(v/1000).toFixed(1).replace('.',',')+' mil':'';window.chartNfe=new Chart(el,{type:'bar',data:{labels:['Jul/2026','Ago/2026','Set/2026','Out/2026','Nov/2026'],datasets:[{label:'Consideradas',data:[188400.45,45878.56,115820.45,31978.65,38185.39],backgroundColor:'#059669',borderRadius:6,datalabels:{color:'#fff',font:{size:10,weight:'bold'},formatter:fmtK}},{label:'Cancelada/Estorno/Remessa',data:[0,0,12529.84,33298.12,25466.92],backgroundColor:'#e11d48',borderRadius:6,datalabels:{color:'#fff',font:{size:10,weight:'bold'},formatter:fmtK}}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom',labels:{boxWidth:11,font:{size:10}}},tooltip:{callbacks:{label:c=>c.dataset.label+': '+c.parsed.y.toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}}},scales:{x:{stacked:true},y:{stacked:true,beginAtZero:true,ticks:{callback:v=>'R$ '+(v/1000)+' mil'}}}})}});</script></body>
 </html>
